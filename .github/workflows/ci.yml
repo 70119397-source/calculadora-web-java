@@ -1,0 +1,32 @@
+name: CI - Build, Test y Docker
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  build-and-test:
+    name: Compilar, Probar (JUnit 5) y Validar Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: 3. Ejecutar pruebas unitarias con Maven
+        run: mvn test
+
+      - name: 4. Empaquetar aplicación (.jar)
+        run: mvn package -DskipTests
+
+      - name: 5. Construir imagen Docker de verificación
+        run: docker build -t calculadora-web-java:ci .
