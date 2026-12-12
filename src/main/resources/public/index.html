@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalcJava Pro | Evaluación Final ASUC00947</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="fondo-luces" aria-hidden="true">
+        <span class="orbe orbe-1"></span>
+        <span class="orbe orbe-2"></span>
+    </div>
+
+    <main class="app-wrapper">
+        <header class="barra-superior">
+            <div class="marca">
+                <div class="logo-icono">∑</div>
+                <div>
+                    <h1>CalcJava <span class="acento">Pro</span></h1>
+                    <p class="subtitulo">Construcción de Software • UNIVERSIDAD CONTINENTAL</p>
+                </div>
+            </div>
+            <div class="estado-servidor" title="Backend conectado mediante API REST en Java 17">
+                <span class="punto-vivo"></span>
+                <span>Java 17 + Javalin API</span>
+            </div>
+        </header>
+
+        <div class="grid-principal">
+            <!-- Panel de Calculadora -->
+            <section class="tarjeta calculadora" aria-label="Calculadora aritmética">
+                <div class="pantalla">
+                    <div class="pantalla-top">
+                        <span class="etiqueta-modo">ESTÁNDAR</span>
+                        <span id="indicador-teclado" class="etiqueta-teclado">Teclado activo</span>
+                    </div>
+                    <div id="expresion" class="expresion"> </div>
+                    <div id="display" class="resultado" role="status">0</div>
+                </div>
+
+                <div id="mensaje-error" class="alerta-error" hidden></div>
+
+                <div class="teclado">
+                    <button type="button" class="btn btn-control" data-accion="limpiar" title="Limpiar todo (Esc)">C</button>
+                    <button type="button" class="btn btn-control" data-accion="borrar" title="Borrar último dígito (Backspace)">⌫</button>
+                    <button type="button" class="btn btn-operador" data-op="dividir" title="Dividir (/)">÷</button>
+                    <button type="button" class="btn btn-operador" data-op="multiplicar" title="Multiplicar (*)">×</button>
+
+                    <button type="button" class="btn btn-numero" data-num="7">7</button>
+                    <button type="button" class="btn btn-numero" data-num="8">8</button>
+                    <button type="button" class="btn btn-numero" data-num="9">9</button>
+                    <button type="button" class="btn btn-operador" data-op="restar" title="Restar (-)">−</button>
+
+                    <button type="button" class="btn btn-numero" data-num="4">4</button>
+                    <button type="button" class="btn btn-numero" data-num="5">5</button>
+                    <button type="button" class="btn btn-numero" data-num="6">6</button>
+                    <button type="button" class="btn btn-operador" data-op="sumar" title="Sumar (+)">+</button>
+
+                    <button type="button" class="btn btn-numero" data-num="1">1</button>
+                    <button type="button" class="btn btn-numero" data-num="2">2</button>
+                    <button type="button" class="btn btn-numero" data-num="3">3</button>
+                    <button type="button" class="btn btn-igual" data-accion="calcular" title="Calcular resultado (Enter)">=</button>
+
+                    <button type="button" class="btn btn-numero btn-cero" data-num="0">0</button>
+                    <button type="button" class="btn btn-numero" data-num=".">.</button>
+                </div>
+            </section>
+
+            <!-- Panel de Historial -->
+            <aside class="tarjeta panel-historial" aria-label="Historial de operaciones">
+                <div class="historial-cabecera">
+                    <div>
+                        <h2>Historial de sesión</h2>
+                        <span id="contador-ops" class="contador">0 operaciones</span>
+                    </div>
+                    <button type="button" id="btn-limpiar-historial" class="btn-mini">Limpiar</button>
+                </div>
+
+                <ul id="lista-historial" class="lista-historial">
+                    <li class="vacio">
+                        <span class="vacio-icono">🧾</span>
+                        <p>Aún no hay cálculos.</p>
+                        <small>Las operaciones procesadas en Java aparecerán aquí.</small>
+                    </li>
+                </ul>
+
+                <footer class="historial-pie">
+                    <span>Endpoint: <code>GET /api/calcular</code></span>
+                </footer>
+            </aside>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
